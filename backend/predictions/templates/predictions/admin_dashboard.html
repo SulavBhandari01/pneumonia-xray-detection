@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h3>Admin Dashboard: Upload X-ray</h3>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Run Prediction</button>
+</form>
+
+<h4>Recent Reports</h4>
+<table>
+  <thead>
+    <tr><th>ID</th><th>Patient</th><th>Label</th><th>Prob.</th><th>When</th><th>Link</th></tr>
+  </thead>
+  <tbody>
+  {% for r in latest %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td>{% if r.patient %}{{ r.patient.username }}{% else %}—{% endif %}</td>
+      <td>{{ r.predicted_label }}</td>
+      <td>{{ r.probability|floatformat:2 }}</td>
+      <td>{{ r.created_at }}</td>
+      <td><a href="{% url 'report_detail' r.id %}">View</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6">No reports yet.</td></tr>
+  {% endfor %}
+  </tbody>
+  </table>
+{% endblock %}
+

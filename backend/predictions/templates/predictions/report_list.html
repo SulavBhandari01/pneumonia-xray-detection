@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h3>Reports</h3>
+<table>
+  <thead>
+    <tr><th>ID</th><th>Patient</th><th>Label</th><th>Prob.</th><th>When</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+  {% for r in reports %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td>{% if r.patient %}{{ r.patient.username }}{% else %}—{% endif %}</td>
+      <td>{{ r.predicted_label }}</td>
+      <td>{{ r.probability|floatformat:2 }}</td>
+      <td>{{ r.created_at }}</td>
+      <td>
+        <a href="{% url 'report_detail' r.id %}">View</a>
+        {% if r.pdf %} | <a href="{% url 'report_pdf' r.id %}">PDF</a>{% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6">No reports found.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

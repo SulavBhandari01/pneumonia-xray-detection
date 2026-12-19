@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f8f8;
+  --foreground: #163331;
+  --brand: #087f78; /* primary blue */
+  --muted: #6b7280;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  /* Prefer the loaded Geist font, fallback to system */
+  font-family: var(--font-geist-sans), system-ui, -apple-system, Segoe UI, Roboto,
+    Arial, Helvetica, sans-serif;
+}
+
+/* Utilities specific to designs */
+.btn {
+  @apply inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors;
+}
+.btn-primary {
+  background: var(--brand);
+  color: white;
+}
+.btn-primary:hover { filter: brightness(0.95); }
+.btn-black { background: #111827; color: white; }
+.btn-black:hover { filter: brightness(1.1); }
+.btn-outline {
+  @apply inline-flex items-center justify-center rounded-md border border-black/15 bg-white px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-zinc-50;
+}
+.input {
+  /* Ensure readable text on white input even in dark mode */
+  @apply w-full rounded-md border border-black/10 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-brand/40;
+  color: #111827; /* neutral-900 */
+}
+.input::placeholder { color: #9ca3af; } /* neutral-400 */
+.label { @apply mb-1 text-xs text-muted; }
+
+/* Left column container spacing similar to designs */
+.auth-shell { @apply mx-auto w-full max-w-md; }
+.auth-title { @apply mb-6 text-2xl font-semibold; }
+
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+::selection { background: #b8eee4; color: #123c38; }
+button:not(:disabled), select { cursor: pointer; }
+:focus-visible { outline: 3px solid #18a999; outline-offset: 4px; }
+.btn, .btn-outline { min-height: 44px; border-radius: 12px; padding: 12px 22px; font-weight: 600; }
+.btn-primary { box-shadow: 0 4px 12px #087f781a; }
+.btn:disabled { opacity: .6; cursor: wait; }
+.input { min-height: 48px; border-radius: 12px; border-color: #d8e4e2; padding: 12px 14px; }
+.label { display: block; font-size: 13px; font-weight: 500; color: #49635f; }
+.auth-shell { padding: 28px 0; }
+.auth-title { font-size: 32px; letter-spacing: -.04em; color: #163331; }
+.clinical-grid { background-image: linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg, #ffffff09 1px, transparent 1px); background-size: 36px 36px; }
+.dashboard-nav a[aria-current="page"] { color: #087f78; background: #e4f4ef; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

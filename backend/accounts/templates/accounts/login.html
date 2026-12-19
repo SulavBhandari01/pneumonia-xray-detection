@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<h3>Login</h3>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Login</button>
+</form>
+<p><a href="{% url 'password_reset' %}">Forgot your password?</a></p>
+<p>No account? <a href="{% url 'register' %}">Register</a></p>
+{% endblock %}

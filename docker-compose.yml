@@ -1,0 +1,40 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    env_file:
+      - ./backend/.env
+    environment:
+      DB_ENGINE: sqlite
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./model:/app/Model:ro
+      - backend_media:/app/media
+    command: bash -c "python manage.py migrate --noinput && python manage.py init_admin || true && python manage.py runserver 0.0.0.0:8000"
+    depends_on:
+      - model
+
+  model:
+    image: busybox
+    volumes:
+      - ./model:/model:ro
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    environment:
+      - NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+    command: npm run dev -- --hostname 0.0.0.0
+    depends_on:
+      - backend
+
+volumes:
+  backend_media:

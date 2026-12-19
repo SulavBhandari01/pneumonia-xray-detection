@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Report {{ report.id }}{% endblock %}
+{% block content %}
+<h3>Report #{{ report.id }}</h3>
+<p><strong>Patient:</strong> {% if report.patient %}{{ report.patient.username }}{% else %}—{% endif %}</p>
+<p><strong>Result:</strong> {{ report.predicted_label }} ({{ report.probability|floatformat:2 }})</p>
+<p><strong>Date:</strong> {{ report.created_at }}</p>
+
+<p>
+  {% if report.image %}
+    <img src="{{ report.image.url }}" alt="X-ray" style="max-width: 480px; height: auto;"/>
+  {% endif %}
+</p>
+
+<p>
+  {% if report.pdf %}
+    <a href="{% url 'report_pdf' report.id %}">Download PDF</a>
+  {% endif %}
+</p>
+
+<p><a href="{% url 'report_list' %}">Back to list</a></p>
+{% endblock %}
+

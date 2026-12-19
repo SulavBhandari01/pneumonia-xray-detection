@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: .
+    env_file:
+      - .env
+    environment:
+      DB_ENGINE: sqlite
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - ../model:/app/Model:ro
+      - backend_media:/app/media
+    command: >
+      bash -c "python manage.py migrate --noinput &&
+      python manage.py runserver 0.0.0.0:8000"
+
+volumes:
+  backend_media:
